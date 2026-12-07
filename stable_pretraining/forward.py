@@ -314,7 +314,7 @@ def clumut(self, batch: dict[str, Any], stage: str) -> dict[str, torch.Tensor]:
     elif "label" in batch:
         labels = torch.cat([batch["label"], batch["label"]], dim=0)
 
-    if stage == "train":
+    if stage in ("fit", "train"):
         for name, value in (
             ("loss", loss),
             ("mutual_targeting_loss", mutual_loss),
